@@ -8,7 +8,7 @@
 
 #include "clock-report.h"
 
-enum { VIAL_PREFIX = 0xfe };
+enum { VIAL_PREFIX = 0xfe, SYNC_INTERVAL_SECONDS = 5 };
 
 static uint8_t input[SOFLE_CLOCK_REPORT_SIZE];
 static uint8_t reply[SOFLE_CLOCK_REPORT_SIZE];
@@ -106,6 +106,11 @@ int main(int argc, char **argv) {
             }
             return ok ? 0 : 1;
         }
-        sleep(2);
+        // Refresh the HID matcher after a failed exchange, including unplug or wake.
+        if (!ok) {
+            CFRelease(manager);
+            manager = sofle_manager();
+        }
+        sleep(SYNC_INTERVAL_SECONDS);
     } while (true);
 }
