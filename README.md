@@ -37,7 +37,7 @@ Com as ferramentas de linha de comando do Xcode instaladas, execute na raiz do r
 ./macos/install-clock.sh
 ```
 
-O script compila o utilitário e instala um LaunchAgent do usuário. Ele envia hora e data local por USB a cada cinco segundos. O firmware só acende os displays por atividade do teclado, então a sincronização funciona durante o standby. Até receber a primeira atualização, o display mostra `--:--` e `--/--`.
+O script compila o utilitário e instala um LaunchAgent do usuário. Um único processo residente envia hora e data local por USB aproximadamente a cada cinco segundos, sem abrir um processo novo a cada atualização. O firmware só acende os displays por atividade do teclado, então a sincronização funciona durante o standby. Até receber a primeira atualização, o display mostra `--:--` e `--/--`.
 
 Para testar uma única sincronização:
 
